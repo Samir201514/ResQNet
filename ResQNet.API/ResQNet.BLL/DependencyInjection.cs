@@ -14,6 +14,10 @@ namespace ResQNet.BLL
         {
             services.AddDataAccess(connectionString);   // BLL wires up the DAL
             services.AddScoped<IUserService, UserService>();
+            services.AddScoped<IDisasterService, DisasterService>();
+            // TODO: Integrate Member 1 and Member 3 validation services.
+            // services.AddScoped<IRequestValidationService, RequestValidationService>();
+            // services.AddScoped<IEmergencyRequestService, EmergencyRequestService>();
             return services;
         }
     }
