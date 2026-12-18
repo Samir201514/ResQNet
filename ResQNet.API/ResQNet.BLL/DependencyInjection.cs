@@ -1,10 +1,8 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using ResQNet.BLL.Mapping;
 using ResQNet.BLL.Services;
 using ResQNet.BLL.Services.Interfaces;
 using ResQNet.DAL;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace ResQNet.BLL
 {
@@ -12,8 +10,21 @@ namespace ResQNet.BLL
     {
         public static IServiceCollection AddBusinessLogic(this IServiceCollection services, string connectionString)
         {
-            services.AddDataAccess(connectionString);   // BLL wires up the DAL
+            services.AddDataAccess(connectionString);
+
+           
+            services.AddAutoMapper(cfg =>
+            {
+                cfg.AddProfile<ResourceMappingProfile>();
+            });
+
             services.AddScoped<IUserService, UserService>();
+
+         
+            services.AddScoped<IResourceItemService, ResourceItemService>();
+            services.AddScoped<IResourceAllocationService, ResourceAllocationService>();
+            services.AddScoped<IDeliveryService, DeliveryService>();
+
             return services;
         }
     }
