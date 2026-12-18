@@ -28,10 +28,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="DTOs\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <Compile Remove="ResQNet.BLL\**;ResQNet.DAL\**" />
     <Content Remove="ResQNet.BLL\**;ResQNet.DAL\**" />
     <EmbeddedResource Remove="ResQNet.BLL\**;ResQNet.DAL\**" />
