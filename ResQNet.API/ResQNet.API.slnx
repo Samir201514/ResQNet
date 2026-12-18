@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="ResQNet.API.csproj" />
+  <Project Path="ResQNet.BLL/ResQNet.BLL.csproj" />
+  <Project Path="ResQNet.DAL/ResQNet.DAL.csproj" />
+</Solution>
