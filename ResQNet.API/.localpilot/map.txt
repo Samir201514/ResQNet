@@ -1,0 +1,115 @@
+## WORKSPACE EXECUTIVE SUMMARY (YAML)
+# Generated: 2026-12-18T21:46:47.5474577+06:00
+# Root: D:\10TH SEMESTER\DOT NET\ResQNet\ResQNet.API
+Architecture:
+  Type: Backend (C#/.NET)
+  Scale: 52 relevant source files
+  Components: 0
+  Controllers: 5
+  Models: 4
+  Services: 8
+---
+- File: ResQNet.API.csproj
+  Preview: " <Project Sdk='Microsoft.NET.Sdk.Web'>  <PropertyGroup>   <TargetFramework>net10.0</TargetFramework>   <Nullable>enable</Nullable>   <ImplicitUsings>e..."
+- File: ResQNet.BLL\ResQNet.BLL.csproj
+  Preview: "<Project Sdk='Microsoft.NET.Sdk'>  <ItemGroup>   <ProjectReference Include='..\ResQNet.DAL\ResQNet.DAL.csproj' />  </ItemGroup>  <ItemGroup>   <Packag..."
+- File: ResQNet.DAL\ResQNet.DAL.csproj
+  Preview: "<Project Sdk='Microsoft.NET.Sdk'>  <PropertyGroup>   <TargetFramework>net10.0</TargetFramework>   <ImplicitUsings>enable</ImplicitUsings>   <Nullable>..."
+- File: appsettings.json
+  Preview: "{  'ConnectionStrings': {   'DefaultConnection': ''  },  'Logging': {   'LogLevel': {    'Default': 'Information',    'Microsoft.AspNetCore': 'Warning..."
+- File: Program.cs
+  Preview: "using DotNetEnv; using ReliefGrid.Mapper; using ResQNet.BLL; using ResQNet.DAL.EF; Env.Load(); var builder = WebApplication.CreateBuilder(args); // Ad..."
+- File: ResQNet.API.slnx
+  Preview: "<Solution>  <Project Path='ResQNet.API.csproj' />  <Project Path='ResQNet.BLL/ResQNet.BLL.csproj' />  <Project Path='ResQNet.DAL/ResQNet.DAL.csproj' /..."
+- File: WeatherForecast.cs
+  Preview: "namespace ResQNet.API {   public class WeatherForecast   {     public DateOnly Date { get; set; }     public int TemperatureC { get; set; }     public..."
+- File: Controllers\DeliveriesController.cs
+  Preview: "using Microsoft.AspNetCore.Mvc; using ResQNet.BLL.Services.Interfaces; namespace ResQNet.API.Controllers {   [Route('api/[controller]')]   [ApiControl..."
+- File: Controllers\ResourceAllocationsController.cs
+  Preview: "using Microsoft.AspNetCore.Mvc; using ResQNet.BLL.DTOs.ResourceAllocation; using ResQNet.BLL.Services.Interfaces; namespace ResQNet.API.Controllers { ..."
+- File: Controllers\ResourceItemsController.cs
+  Preview: "using Microsoft.AspNetCore.Mvc; using ResQNet.BLL.DTOs.ResourceItem; using ResQNet.BLL.Services.Interfaces; namespace ResQNet.API.Controllers {   [Rou..."
+- File: Controllers\UserController.cs
+  Preview: "using Microsoft.AspNetCore.Http; using Microsoft.AspNetCore.Mvc; using ResQNet.API.Controllers; using ResQNet.BLL.Services.Interfaces; using ResQNet.D..."
+- File: Controllers\WeatherForecastController.cs
+  Preview: "using Microsoft.AspNetCore.Mvc; namespace ResQNet.API.Controllers {   [ApiController]   [Route('[controller]')]   public class WeatherForecastControll..."
+- File: DTOs\UserDto.cs
+  Preview: "namespace ResQNet.API.DTOs {   public class UserDto   {   } } "
+- File: Mapper\UserMapper.cs
+  Preview: "namespace ReliefGrid.Mapper {   public class UserMapper   {   } } "
+- File: Properties\launchSettings.json
+  Preview: "{  '$schema': 'https://json.schemastore.org/launchsettings.json',  'profiles': {   'http': {    'commandName': 'Project',    'dotnetRunMessages': true..."
+- File: ResQNet.BLL\Class1.cs
+  Preview: "namespace ResQNet.BLL; public class Class1 { } "
+- File: ResQNet.BLL\DependencyInjection.cs
+  Preview: "using Microsoft.Extensions.DependencyInjection; using ResQNet.BLL.Mapping; using ResQNet.BLL.Services; using ResQNet.BLL.Services.Interfaces; using Re..."
+- File: ResQNet.DAL\Class1.cs
+  Preview: "namespace ResQNet.DAL; public class Class1 { } "
+- File: ResQNet.DAL\DependencyInjection.cs
+  Preview: "using Microsoft.Extensions.DependencyInjection; using Microsoft.EntityFrameworkCore; using ResQNet.DAL.EF; using ResQNet.DAL.Repositories; using ResQN..."
+- File: ResQNet.BLL\Mapping\ResourceMappingProfile.cs
+  Preview: "using AutoMapper; using ResQNet.BLL.DTOs.Delivery; using ResQNet.BLL.DTOs.ResourceAllocation; using ResQNet.BLL.DTOs.ResourceItem; using ResQNet.DAL.M..."
+- File: ResQNet.BLL\Services\DeliveryService.cs
+  Preview: "using AutoMapper; using ResQNet.BLL.DTOs.Delivery; using ResQNet.BLL.Services.Interfaces; using ResQNet.DAL.Repositories.Interfaces; namespace ResQNet..."
+- File: ResQNet.BLL\Services\ResourceAllocationService.cs
+  Preview: "using AutoMapper; using ResQNet.BLL.DTOs.ResourceAllocation; using ResQNet.BLL.Services.Interfaces; using ResQNet.DAL.Models; using ResQNet.DAL.Reposi..."
+- File: ResQNet.BLL\Services\ResourceItemService.cs
+  Preview: "using AutoMapper; using ResQNet.BLL.DTOs.ResourceItem; using ResQNet.BLL.Services.Interfaces; using ResQNet.DAL.Models; using ResQNet.DAL.Repositories..."
+- File: ResQNet.BLL\Services\UserService.cs
+  Preview: "using ResQNet.BLL.Services.Interfaces; using ResQNet.DAL.Models; using ResQNet.DAL.Repositories.Interfaces; using System; using System.Collections.Gen..."
+- File: ResQNet.DAL\EF\AppDbContext.cs
+  Preview: "using Microsoft.EntityFrameworkCore; using ResQNet.DAL.Models; namespace ResQNet.DAL.EF {   public class AppDbContext : DbContext   {     public AppDb..."
+- File: ResQNet.DAL\Migrations\20261218115556_InitialCreate.cs
+  Preview: "using System; using Microsoft.EntityFrameworkCore.Migrations; #nullable disable namespace ResQNet.DAL.Migrations {   /// <inheritdoc />   public parti..."
+- File: ResQNet.DAL\Migrations\20261218115556_InitialCreate.Designer.cs
+  Preview: "// <auto-generated /> using System; using Microsoft.EntityFrameworkCore; using Microsoft.EntityFrameworkCore.Infrastructure; using Microsoft.EntityFra..."
+- File: ResQNet.DAL\Migrations\20261218154608_AddResourceTables.cs
+  Preview: "using System; using Microsoft.EntityFrameworkCore.Migrations; #nullable disable namespace ResQNet.DAL.Migrations {   /// <inheritdoc />   public parti..."
+- File: ResQNet.DAL\Migrations\20261218154608_AddResourceTables.Designer.cs
+  Preview: "// <auto-generated /> using System; using Microsoft.EntityFrameworkCore; using Microsoft.EntityFrameworkCore.Infrastructure; using Microsoft.EntityFra..."
+- File: ResQNet.DAL\Migrations\AppDbContextModelSnapshot.cs
+  Preview: "// <auto-generated /> using System; using Microsoft.EntityFrameworkCore; using Microsoft.EntityFrameworkCore.Infrastructure; using Microsoft.EntityFra..."
+- File: ResQNet.DAL\Models\Delivery.cs
+  Preview: "namespace ResQNet.DAL.Models {   public class Delivery   {     public int Id { get; set; }     public int ResourceAllocationId { get; set; }     publi..."
+- File: ResQNet.DAL\Models\ResourceAllocation.cs
+  Preview: "namespace ResQNet.DAL.Models {   public class ResourceAllocation   {     public int Id { get; set; }     public int EmergencyRequestId { get; set; }  ..."
+- File: ResQNet.DAL\Models\ResourceItem.cs
+  Preview: "namespace ResQNet.DAL.Models {   public class ResourceItem   {     public int Id { get; set; }     public int OrganizationId { get; set; }     public ..."
+- File: ResQNet.DAL\Models\User.cs
+  Preview: "using System; using System.Collections.Generic; using System.ComponentModel.DataAnnotations; using System.ComponentModel.DataAnnotations.Schema; using..."
+- File: ResQNet.DAL\Repositories\DeliveryRepository.cs
+  Preview: "using Microsoft.EntityFrameworkCore; using ResQNet.DAL.EF; using ResQNet.DAL.Models; using ResQNet.DAL.Repositories.Interfaces; namespace ResQNet.DAL...."
+- File: ResQNet.DAL\Repositories\ResourceAllocationRepository.cs
+  Preview: "using Microsoft.EntityFrameworkCore; using ResQNet.DAL.EF; using ResQNet.DAL.Models; using ResQNet.DAL.Repositories.Interfaces; namespace ResQNet.DAL...."
+- File: ResQNet.DAL\Repositories\ResourceItemRepository.cs
+  Preview: "using Microsoft.EntityFrameworkCore; using ResQNet.DAL.EF; using ResQNet.DAL.Models; using ResQNet.DAL.Repositories.Interfaces; namespace ResQNet.DAL...."
+- File: ResQNet.DAL\Repositories\UserRepository.cs
+  Preview: "using ResQNet.DAL.EF; using ResQNet.DAL.Models; using ResQNet.DAL.Repositories.Interfaces; using Microsoft.EntityFrameworkCore; using System; using Sy..."
+- File: ResQNet.BLL\DTOs\Delivery\DeliveryResponseDto.cs
+  Preview: "namespace ResQNet.BLL.DTOs.Delivery {   public class DeliveryResponseDto   {     public int Id { get; set; }     public int ResourceAllocationId { get..."
+- File: ResQNet.BLL\DTOs\ResourceAllocation\AllocateResourceDto.cs
+  Preview: "namespace ResQNet.BLL.DTOs.ResourceAllocation {   public class AllocateResourceDto   {     public int EmergencyRequestId { get; set; }     public int ..."
+- File: ResQNet.BLL\DTOs\ResourceAllocation\ResourceAllocationResponseDto.cs
+  Preview: "namespace ResQNet.BLL.DTOs.ResourceAllocation {   public class ResourceAllocationResponseDto   {     public int Id { get; set; }     public int Emerge..."
+- File: ResQNet.BLL\DTOs\ResourceItem\CreateResourceItemDto.cs
+  Preview: "namespace ResQNet.BLL.DTOs.ResourceItem {   public class CreateResourceItemDto   {     public string Name { get; set; } = string.Empty;     public str..."
+- File: ResQNet.BLL\DTOs\ResourceItem\ResourceItemResponseDto.cs
+  Preview: "namespace ResQNet.BLL.DTOs.ResourceItem {   public class ResourceItemResponseDto   {     public int Id { get; set; }     public int OrganizationId { g..."
+- File: ResQNet.BLL\DTOs\ResourceItem\UpdateResourceItemDto.cs
+  Preview: "namespace ResQNet.BLL.DTOs.ResourceItem {   public class UpdateResourceItemDto   {     public string Name { get; set; } = string.Empty;     public str..."
+- File: ResQNet.BLL\Services\Interfaces\IDeliveryService.cs
+  Preview: "using ResQNet.BLL.DTOs.Delivery; namespace ResQNet.BLL.Services.Interfaces {   public interface IDeliveryService   {     Task<DeliveryResponseDto?> Ge..."
+- File: ResQNet.BLL\Services\Interfaces\IResourceAllocationService.cs
+  Preview: "using ResQNet.BLL.DTOs.ResourceAllocation; namespace ResQNet.BLL.Services.Interfaces {   public interface IResourceAllocationService   {     Task<Reso..."
+- File: ResQNet.BLL\Services\Interfaces\IResourceItemService.cs
+  Preview: "using ResQNet.BLL.DTOs.ResourceItem; namespace ResQNet.BLL.Services.Interfaces {   public interface IResourceItemService   {     Task<ResourceItemResp..."
+- File: ResQNet.BLL\Services\Interfaces\IUserService.cs
+  Preview: "using ResQNet.DAL.Models; using System; using System.Collections.Generic; using System.Text; namespace ResQNet.BLL.Services.Interfaces {   public inte..."
+- File: ResQNet.DAL\Repositories\Interfaces\IDeliveryRepository.cs
+  Preview: "using ResQNet.DAL.Models; namespace ResQNet.DAL.Repositories.Interfaces {   public interface IDeliveryRepository   {     Task<Delivery?> GetByIdAsync(..."
+- File: ResQNet.DAL\Repositories\Interfaces\IResourceAllocationRepository.cs
+  Preview: "using ResQNet.DAL.Models; namespace ResQNet.DAL.Repositories.Interfaces {   public interface IResourceAllocationRepository   {     Task<ResourceAlloca..."
+- File: ResQNet.DAL\Repositories\Interfaces\IResourceItemRepository.cs
+  Preview: "using ResQNet.DAL.Models; namespace ResQNet.DAL.Repositories.Interfaces {   public interface IResourceItemRepository   {     Task<ResourceItem?> GetBy..."
+- File: ResQNet.DAL\Repositories\Interfaces\IUserRepository.cs
+  Preview: "using ResQNet.DAL.Models; using System; using System.Collections.Generic; using System.Text; namespace ResQNet.DAL.Repositories.Interfaces {   public ..."
