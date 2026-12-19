@@ -10,7 +10,8 @@ namespace ResQNet.DAL.Models
 
         public int OrganizationId { get; set; }
 
-        // public Organization Organization { get; set; }
+        public Organization Organization { get; set; } = null!;
+
         public string Title { get; set; } = string.Empty;
 
         public string Location { get; set; } = string.Empty;
@@ -21,7 +22,6 @@ namespace ResQNet.DAL.Models
 
         public bool IsPublished { get; set; } = false;
 
-        public ICollection<EmergencyRequest> EmergencyRequests { get; set; }
-            = new List<EmergencyRequest>();
+        public ICollection<EmergencyRequest> EmergencyRequests { get; set; } = new List<EmergencyRequest>();
     }
 }

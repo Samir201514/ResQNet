@@ -18,16 +18,13 @@ namespace ResQNet.DAL.Models
 
         public RequestStatus Status { get; set; } = RequestStatus.Submitted;
 
-        public DateTimeOffset CreatedAtUtc { get; set; }
-            = DateTimeOffset.UtcNow;
+        public DateTimeOffset CreatedAtUtc { get; set; } = DateTimeOffset.UtcNow;
 
         public DisasterEvent DisasterEvent { get; set; } = null!;
 
-        // TODO: Uncomment after Member 1 merges ApplicationUser.
-        // public ApplicationUser Requester { get; set; } = null!;
+        public ApplicationUser Requester { get; set; } = null!;
 
-        // TODO: Uncomment after Member 3 merges ResourceItem.
-        // public ResourceItem ResourceItem { get; set; } = null!;
+        public ResourceItem ResourceItem { get; set; } = null!;
 
         public RequestAssignment? Assignment { get; set; }
     }

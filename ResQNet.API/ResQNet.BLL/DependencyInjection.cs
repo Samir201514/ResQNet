@@ -1,7 +1,7 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using ResQNet.BLL.Interfaces;
 using ResQNet.BLL.Mapping;
 using ResQNet.BLL.Services;
-using ResQNet.BLL.Services.Interfaces;
 using ResQNet.DAL;
 
 namespace ResQNet.BLL
@@ -18,13 +18,13 @@ namespace ResQNet.BLL
                 cfg.AddProfile<ResourceMappingProfile>();
             });
 
+            services.AddScoped<IAuthService, AuthService>();
             services.AddScoped<IUserService, UserService>();
+            services.AddScoped<IOrganizationService, OrganizationService>();
+            services.AddScoped<IMembershipService, MembershipService>();
             services.AddScoped<IDisasterService, DisasterService>();
-            // TODO: Integrate Member 1 and Member 3 validation services.
-            // services.AddScoped<IRequestValidationService, RequestValidationService>();
-            // services.AddScoped<IEmergencyRequestService, EmergencyRequestService>();
-
-         
+            services.AddScoped<IRequestValidationService, RequestValidationService>();
+            services.AddScoped<IEmergencyRequestService, EmergencyRequestService>();
             services.AddScoped<IResourceItemService, ResourceItemService>();
             services.AddScoped<IResourceAllocationService, ResourceAllocationService>();
             services.AddScoped<IDeliveryService, DeliveryService>();
@@ -33,3 +33,7 @@ namespace ResQNet.BLL
         }
     }
 }
+
+
+
+ 

@@ -1,8 +1,8 @@
 ﻿using AutoMapper;
 using ResQNet.BLL.DTOs.Disasters;
-using ResQNet.BLL.Services.Interfaces;
+using ResQNet.BLL.Interfaces;
+using ResQNet.DAL.Interfaces;
 using ResQNet.DAL.Models;
-using ResQNet.DAL.Repositories.Interfaces;
 
 namespace ResQNet.BLL.Services
 {
@@ -23,8 +23,7 @@ namespace ResQNet.BLL.Services
             CreateDisasterDto dto, int organizationId)
         {
             if (dto.OccurredAtUtc == default)
-                throw new InvalidOperationException(
-                    "Occurrence date is required.");
+                throw new InvalidOperationException("Occurrence date is required.");
 
             var disaster = new DisasterEvent
             {
@@ -55,8 +54,7 @@ namespace ResQNet.BLL.Services
         public async Task<List<DisasterResponseDto>>
             GetByOrganizationAsync(int organizationId)
         {
-            var disasters = await _repository
-                .GetByOrganizationAsync(organizationId);
+            var disasters = await _repository.GetByOrganizationAsync(organizationId);
 
             return _mapper.Map<List<DisasterResponseDto>>(disasters);
         }
@@ -80,12 +78,10 @@ namespace ResQNet.BLL.Services
                 throw new UnauthorizedAccessException();
 
             if (disaster.IsPublished)
-                throw new InvalidOperationException(
-                    "Published disasters cannot be updated.");
+                throw new InvalidOperationException("Published disasters cannot be updated.");
 
             if (dto.OccurredAtUtc == default)
-                throw new InvalidOperationException(
-                    "Occurrence date is required.");
+                throw new InvalidOperationException("Occurrence date is required.");
 
             _mapper.Map(dto, disaster);
 
@@ -107,8 +103,7 @@ namespace ResQNet.BLL.Services
                 throw new UnauthorizedAccessException();
 
             if (disaster.IsPublished)
-                throw new InvalidOperationException(
-                    "Disaster is already published.");
+                throw new InvalidOperationException("Disaster is already published.");
 
             disaster.IsPublished = true;
 

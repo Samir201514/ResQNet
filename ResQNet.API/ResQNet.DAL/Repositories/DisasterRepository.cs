@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using ResQNet.DAL.EF;
+using ResQNet.DAL.Interfaces;
 using ResQNet.DAL.Models;
-using ResQNet.DAL.Repositories.Interfaces;
 
 namespace ResQNet.DAL.Repositories
 {

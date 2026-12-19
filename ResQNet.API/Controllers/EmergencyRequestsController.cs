@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using ResQNet.API.Authorization;
 using ResQNet.BLL.DTOs.EmergencyRequests;
-using ResQNet.BLL.Services.Interfaces;
+using ResQNet.BLL.Interfaces;
 using System.Security.Claims;
 
 namespace ResQNet.API.Controllers
@@ -24,19 +24,16 @@ namespace ResQNet.API.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create(
-            [FromBody] CreateEmergencyRequestDto dto)
+        public async Task<IActionResult> Create([FromBody] CreateEmergencyRequestDto dto)
         {
-            var requesterId = User.FindFirstValue(
-                ClaimTypes.NameIdentifier);
+            var requesterId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             if (string.IsNullOrWhiteSpace(requesterId))
                 return Unauthorized();
 
             try
             {
-                var result = await _service.CreateAsync(
-                    dto, requesterId);
+                var result = await _service.CreateAsync(dto, requesterId);
 
                 return CreatedAtAction(
                     nameof(GetById),
@@ -50,21 +47,20 @@ namespace ResQNet.API.Controllers
         }
 
         [HttpGet("{id:int}")]
-        public async Task<IActionResult> GetById(int id)
+        public async Task<IActionResult> GetById(int id, [FromQuery] int organizationId)
         {
-            var requesterId = User.FindFirstValue(
-                ClaimTypes.NameIdentifier);
+            var requesterId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             if (string.IsNullOrWhiteSpace(requesterId))
                 return Unauthorized();
 
-            var organizationId = await _organizationContext
-                .GetAuthorizedOrganizationIdAsync();
-
             try
             {
+                var authorizedOrganizationId = await _organizationContext
+                    .GetAuthorizedOrganizationIdAsync(organizationId);
+
                 var result = await _service.GetByIdAsync(
-                    id, requesterId, organizationId);
+                    id, requesterId, authorizedOrganizationId);
 
                 if (result == null)
                     return NotFound();
@@ -93,19 +89,17 @@ namespace ResQNet.API.Controllers
         }
 
         [HttpPost("{id:int}/verify")]
-        public async Task<IActionResult> Verify(int id)
+        public async Task<IActionResult> Verify(
+            int id,
+            [FromQuery] int organizationId)
         {
-            var organizationId = await _organizationContext
-                .GetAuthorizedOrganizationIdAsync(
-                    coordinatorOnly: true);
-
-            if (organizationId == null)
-                return Forbid();
-
             try
             {
+                var authorizedOrganizationId = await _organizationContext
+                    .GetAuthorizedOrganizationIdAsync(organizationId, coordinatorOnly: true);
+
                 var verified = await _service.VerifyAsync(
-                    id, organizationId.Value);
+                    id, authorizedOrganizationId);
 
                 if (!verified)
                     return NotFound();
@@ -124,7 +118,9 @@ namespace ResQNet.API.Controllers
 
         [HttpPost("{id:int}/assign")]
         public async Task<IActionResult> Assign(
-            int id, [FromBody] AssignResponderDto dto)
+            int id,
+            [FromQuery] int organizationId,
+            [FromBody] AssignResponderDto dto)
         {
             var assignedById = User.FindFirstValue(
                 ClaimTypes.NameIdentifier);
@@ -132,20 +128,18 @@ namespace ResQNet.API.Controllers
             if (string.IsNullOrWhiteSpace(assignedById))
                 return Unauthorized();
 
-            var organizationId = await _organizationContext
-                .GetAuthorizedOrganizationIdAsync(
-                    coordinatorOnly: true);
-
-            if (organizationId == null)
-                return Forbid();
-
             try
             {
+                var authorizedOrganizationId = await _organizationContext
+                    .GetAuthorizedOrganizationIdAsync(
+                        organizationId,
+                        coordinatorOnly: true);
+
                 var assigned = await _service.AssignAsync(
                     id,
                     dto,
                     assignedById,
-                    organizationId.Value);
+                    authorizedOrganizationId);
 
                 if (!assigned)
                     return NotFound();

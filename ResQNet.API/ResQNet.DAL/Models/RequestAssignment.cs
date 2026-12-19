@@ -10,15 +10,12 @@
 
         public string AssignedByUserId { get; set; } = string.Empty;
 
-        public DateTimeOffset AssignedAtUtc { get; set; }
-            = DateTimeOffset.UtcNow;
+        public DateTimeOffset AssignedAtUtc { get; set; } = DateTimeOffset.UtcNow;
 
         public EmergencyRequest EmergencyRequest { get; set; } = null!;
 
-        // TODO: Uncomment after Member 1 merges OrganizationMembership.
-        // public OrganizationMembership ResponderMembership { get; set; } = null!;
+        public OrganizationMembership ResponderMembership { get; set; } = null!;
 
-        // TODO: Uncomment after Member 1 merges ApplicationUser.
-        // public ApplicationUser AssignedBy { get; set; } = null!;
+        public ApplicationUser AssignedBy { get; set; } = null!;
     }
 }
