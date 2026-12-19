@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using ResQNet.API.Authorization;
 using ResQNet.BLL.DTOs.Disasters;
-using ResQNet.BLL.Services.Interfaces;
+using ResQNet.BLL.Interfaces;
 
 namespace ResQNet.API.Controllers
 {
@@ -39,11 +39,7 @@ namespace ResQNet.API.Controllers
 
             if (!disaster.IsPublished)
             {
-                var organizationId = await organizationContext
-                    .GetAuthorizedOrganizationIdAsync();
-
-                if (organizationId != disaster.OrganizationId)
-                    return Forbid();
+                await organizationContext.GetAuthorizedOrganizationIdAsync(disaster.OrganizationId);
             }
 
             return Ok(disaster);
@@ -52,19 +48,15 @@ namespace ResQNet.API.Controllers
         [Authorize]
         [HttpPost]
         public async Task<IActionResult> Create(
+            int organizationId,
             [FromBody] CreateDisasterDto dto,
             [FromServices] IOrganizationContext organizationContext)
         {
-            var organizationId = await organizationContext
-                .GetAuthorizedOrganizationIdAsync();
-
-            if (organizationId == null)
-                return Forbid();
+            await organizationContext.GetAuthorizedOrganizationIdAsync(organizationId);
 
             try
             {
-                var result = await _service.CreateAsync(
-                    dto, organizationId.Value);
+                var result = await _service.CreateAsync(dto, organizationId);
 
                 return CreatedAtAction(
                     nameof(GetById),
@@ -81,19 +73,15 @@ namespace ResQNet.API.Controllers
         [HttpPut("{id:int}")]
         public async Task<IActionResult> Update(
             int id,
+            int organizationId,
             [FromBody] UpdateDisasterDto dto,
             [FromServices] IOrganizationContext organizationContext)
         {
-            var organizationId = await organizationContext
-                .GetAuthorizedOrganizationIdAsync();
-
-            if (organizationId == null)
-                return Forbid();
+            await organizationContext.GetAuthorizedOrganizationIdAsync(organizationId);
 
             try
             {
-                var updated = await _service.UpdateAsync(
-                    id, dto, organizationId.Value);
+                var updated = await _service.UpdateAsync(id, dto, organizationId);
 
                 if (!updated)
                     return NotFound();
@@ -114,18 +102,14 @@ namespace ResQNet.API.Controllers
         [HttpPost("{id:int}/publish")]
         public async Task<IActionResult> Publish(
             int id,
+            int organizationId,
             [FromServices] IOrganizationContext organizationContext)
         {
-            var organizationId = await organizationContext
-                .GetAuthorizedOrganizationIdAsync();
-
-            if (organizationId == null)
-                return Forbid();
+            await organizationContext.GetAuthorizedOrganizationIdAsync(organizationId, coordinatorOnly: true);
 
             try
             {
-                var published = await _service.PublishAsync(
-                    id, organizationId.Value);
+                var published = await _service.PublishAsync(id, organizationId);
 
                 if (!published)
                     return NotFound();

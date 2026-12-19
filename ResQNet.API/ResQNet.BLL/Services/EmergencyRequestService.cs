@@ -1,9 +1,9 @@
 ﻿using AutoMapper;
 using ResQNet.BLL.DTOs.EmergencyRequests;
-using ResQNet.BLL.Services.Interfaces;
+using ResQNet.BLL.Interfaces;
 using ResQNet.DAL.Enums;
+using ResQNet.DAL.Interfaces;
 using ResQNet.DAL.Models;
-using ResQNet.DAL.Repositories.Interfaces;
 
 namespace ResQNet.BLL.Services
 {
@@ -37,19 +37,16 @@ namespace ResQNet.BLL.Services
                 .GetByIdAsync(dto.DisasterEventId);
 
             if (disaster == null || !disaster.IsPublished)
-                throw new InvalidOperationException(
-                    "Disaster does not exist or is not published.");
+                throw new InvalidOperationException("Disaster does not exist or is not published.");
 
             if (dto.Quantity <= 0)
-                throw new InvalidOperationException(
-                    "Quantity must be greater than zero.");
+                throw new InvalidOperationException("Quantity must be greater than zero.");
 
             if (!await _validationService
                 .ResourceBelongsToOrganizationAsync(
                     dto.ResourceItemId, disaster.OrganizationId))
             {
-                throw new InvalidOperationException(
-                    "Invalid resource item.");
+                throw new InvalidOperationException("Invalid resource item.");
             }
 
             var request = new EmergencyRequest
@@ -107,8 +104,7 @@ namespace ResQNet.BLL.Services
                 throw new UnauthorizedAccessException();
 
             if (request.Status != RequestStatus.Submitted)
-                throw new InvalidOperationException(
-                    "Only submitted requests can be verified.");
+                throw new InvalidOperationException("Only submitted requests can be verified.");
 
             request.Status = RequestStatus.Verified;
 
@@ -134,15 +130,13 @@ namespace ResQNet.BLL.Services
             if (request.Status != RequestStatus.Verified ||
                 request.Assignment != null)
             {
-                throw new InvalidOperationException(
-                    "Request cannot be assigned.");
+                throw new InvalidOperationException("Request cannot be assigned.");
             }
 
             if (!await _validationService.IsActiveResponderAsync(
                 dto.ResponderMembershipId, organizationId))
             {
-                throw new InvalidOperationException(
-                    "Invalid responder membership.");
+                throw new InvalidOperationException("Invalid responder membership.");
             }
 
             var assignment = new RequestAssignment

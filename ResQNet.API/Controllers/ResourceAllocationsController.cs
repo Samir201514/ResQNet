@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using ResQNet.BLL.DTOs.ResourceAllocation;
-using ResQNet.BLL.Services.Interfaces;
+using ResQNet.BLL.Interfaces;
 
 namespace ResQNet.API.Controllers
 {

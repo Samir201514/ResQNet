@@ -1,7 +1,7 @@
 ﻿using AutoMapper;
 using ResQNet.BLL.DTOs.Delivery;
-using ResQNet.BLL.Services.Interfaces;
-using ResQNet.DAL.Repositories.Interfaces;
+using ResQNet.BLL.Interfaces;
+using ResQNet.DAL.Interfaces;
 
 namespace ResQNet.BLL.Services
 {

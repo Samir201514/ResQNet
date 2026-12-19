@@ -7,7 +7,6 @@
         public DateTimeOffset CreatedAtUtc { get; set; } = DateTimeOffset.UtcNow;
         public DateTimeOffset? DeliveredAtUtc { get; set; }
         public string? DeliveryNote { get; set; }
-
         public ResourceAllocation ResourceAllocation { get; set; } = null!;
     }
 }

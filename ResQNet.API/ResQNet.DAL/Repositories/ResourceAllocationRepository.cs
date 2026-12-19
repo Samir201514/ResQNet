@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using ResQNet.DAL.EF;
+using ResQNet.DAL.Interfaces;
 using ResQNet.DAL.Models;
-using ResQNet.DAL.Repositories.Interfaces;
 
 namespace ResQNet.DAL.Repositories
 {
@@ -17,8 +17,7 @@ namespace ResQNet.DAL.Repositories
         public async Task<ResourceAllocation?> GetByIdAsync(int id)
         {
             return await _context.ResourceAllocations
-                // TODO (Uncomment after Member 2 merges EmergencyRequest model)
-                // .Include(a => a.EmergencyRequest)
+                .Include(a => a.EmergencyRequest)
                 .Include(a => a.Delivery)
                 .FirstOrDefaultAsync(a => a.Id == id);
         }
