@@ -19,6 +19,10 @@ namespace ResQNet.BLL
             });
 
             services.AddScoped<IUserService, UserService>();
+            services.AddScoped<IDisasterService, DisasterService>();
+            // TODO: Integrate Member 1 and Member 3 validation services.
+            // services.AddScoped<IRequestValidationService, RequestValidationService>();
+            // services.AddScoped<IEmergencyRequestService, EmergencyRequestService>();
 
          
             services.AddScoped<IResourceItemService, ResourceItemService>();

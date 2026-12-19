@@ -29,6 +29,8 @@ builder.Services.AddSession(options =>
     options.Cookie.IsEssential = true;
 });
 
+// TODO: Integrate Member 1's authentication and organization context.
+// builder.Services.AddScoped<IOrganizationContext, OrganizationContext>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

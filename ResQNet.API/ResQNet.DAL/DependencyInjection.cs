@@ -13,6 +13,11 @@ namespace ResQNet.DAL
             services.AddDbContext<AppDbContext>(o => o.UseSqlServer(connectionString));
 
             services.AddScoped<IUserRepository, UserRepository>();
+            services.AddScoped<IDisasterRepository, DisasterRepository>();
+
+            services.AddScoped<IEmergencyRequestRepository, EmergencyRequestRepository>();
+
+            services.AddScoped<IRequestAssignmentRepository, RequestAssignmentRepository>();
 
             // Member 3 repositories
             services.AddScoped<IResourceItemRepository, ResourceItemRepository>();

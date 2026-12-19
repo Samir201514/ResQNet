@@ -22,6 +22,7 @@ namespace ResQNet.DAL.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("ResQNet.DAL.Models.DisasterEvent", b =>
             modelBuilder.Entity("ResQNet.DAL.Models.Delivery", b =>
                 {
                     b.Property<int>("Id")
@@ -30,6 +31,35 @@ namespace ResQNet.DAL.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsPublished")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Location")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.Property<DateTimeOffset>("OccurredAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<int>("OrganizationId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("DisasterEvents");
+                });
+
+            modelBuilder.Entity("ResQNet.DAL.Models.EmergencyRequest", b =>
                     b.Property<DateTimeOffset>("CreatedAtUtc")
                         .HasColumnType("datetimeoffset");
 
@@ -59,6 +89,28 @@ namespace ResQNet.DAL.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("DeliveryAddress")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("DisasterEventId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.Property<string>("RequesterUserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("ResourceItemId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
                     b.Property<DateTimeOffset>("AllocatedAtUtc")
                         .HasColumnType("datetimeoffset");
 
@@ -74,6 +126,14 @@ namespace ResQNet.DAL.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("DisasterEventId");
+
+                    b.HasIndex("Status");
+
+                    b.ToTable("EmergencyRequests");
+                });
+
+            modelBuilder.Entity("ResQNet.DAL.Models.RequestAssignment", b =>
                     b.HasIndex("EmergencyRequestId")
                         .IsUnique();
 
@@ -88,6 +148,25 @@ namespace ResQNet.DAL.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<DateTimeOffset>("AssignedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("AssignedByUserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("EmergencyRequestId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ResponderMembershipId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EmergencyRequestId")
+                        .IsUnique();
+
+                    b.ToTable("RequestAssignments");
                     b.Property<int>("AvailableQuantity")
                         .HasColumnType("int");
 
@@ -130,6 +209,36 @@ namespace ResQNet.DAL.Migrations
                     b.ToTable("users");
                 });
 
+            modelBuilder.Entity("ResQNet.DAL.Models.EmergencyRequest", b =>
+                {
+                    b.HasOne("ResQNet.DAL.Models.DisasterEvent", "DisasterEvent")
+                        .WithMany("EmergencyRequests")
+                        .HasForeignKey("DisasterEventId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("DisasterEvent");
+                });
+
+            modelBuilder.Entity("ResQNet.DAL.Models.RequestAssignment", b =>
+                {
+                    b.HasOne("ResQNet.DAL.Models.EmergencyRequest", "EmergencyRequest")
+                        .WithOne("Assignment")
+                        .HasForeignKey("ResQNet.DAL.Models.RequestAssignment", "EmergencyRequestId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("EmergencyRequest");
+                });
+
+            modelBuilder.Entity("ResQNet.DAL.Models.DisasterEvent", b =>
+                {
+                    b.Navigation("EmergencyRequests");
+                });
+
+            modelBuilder.Entity("ResQNet.DAL.Models.EmergencyRequest", b =>
+                {
+                    b.Navigation("Assignment");
             modelBuilder.Entity("ResQNet.DAL.Models.Delivery", b =>
                 {
                     b.HasOne("ResQNet.DAL.Models.ResourceAllocation", "ResourceAllocation")
