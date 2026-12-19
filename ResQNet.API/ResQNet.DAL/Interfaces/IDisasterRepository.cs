@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using ResQNet.DAL.Models;
+﻿using ResQNet.DAL.Models;
 
 namespace ResQNet.DAL.Interfaces
 {

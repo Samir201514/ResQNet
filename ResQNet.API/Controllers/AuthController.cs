@@ -1,5 +1,4 @@
-﻿
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ResQNet.BLL.DTOs.Authentication;
 using ResQNet.BLL.Interfaces;
@@ -23,7 +22,7 @@ namespace ResQNet.API.Controllers
 
         [AllowAnonymous]
         [HttpPost("register")]
-        public async Task<IActionResult> Register(RegisterDto dto)
+        public async Task<IActionResult> Register([FromBody] RegisterDto dto)
         {
             var result = await _authService.RegisterAsync(
                 dto.DisplayName,
@@ -40,17 +39,17 @@ namespace ResQNet.API.Controllers
                 ExpiresAtUtc = result.ExpiresAtUtc
             };
 
-            return StatusCode(201, new
-            {
-                success = true,
-                message = "Registration successful.",
-                data = response
-            });
+            return Created("api/auth/register", new
+                {
+                    success = true,
+                    message = "Registration successful.",
+                    data = response
+                });
         }
 
         [AllowAnonymous]
         [HttpPost("login")]
-        public async Task<IActionResult> Login(LoginDto dto)
+        public async Task<IActionResult> Login([FromBody] LoginDto dto)
         {
             var result = await _authService.LoginAsync(
                 dto.Email,

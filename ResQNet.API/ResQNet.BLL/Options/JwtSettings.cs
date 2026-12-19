@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace ResQNet.BLL.Options
+﻿namespace ResQNet.BLL.Options
 {
     public class JwtSettings
     {

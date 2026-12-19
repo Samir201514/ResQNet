@@ -1,5 +1,4 @@
-﻿using ResQNet.DAL.Interfaces;
-using ResQNet.DAL.Models;
+﻿using ResQNet.BLL.Interfaces;
 using System.Security.Claims;
 
 namespace ResQNet.API.Authorization
@@ -7,17 +6,19 @@ namespace ResQNet.API.Authorization
     public class OrganizationContext : IOrganizationContext
     {
         private readonly IHttpContextAccessor _httpContextAccessor;
-        private readonly IMembershipRepository _membershipRepository;
+        private readonly IOrganizationAccessService _organizationAccess;
 
         public OrganizationContext(
             IHttpContextAccessor httpContextAccessor,
-            IMembershipRepository membershipRepository)
+            IOrganizationAccessService organizationAccess)
         {
             _httpContextAccessor = httpContextAccessor;
-            _membershipRepository = membershipRepository;
+            _organizationAccess = organizationAccess;
         }
 
-        public async Task<int> GetAuthorizedOrganizationIdAsync(int organizationId, bool coordinatorOnly = false)
+        public async Task<int> GetAuthorizedOrganizationIdAsync(
+            int organizationId,
+            bool coordinatorOnly = false)
         {
             var user = _httpContextAccessor.HttpContext?.User;
 
@@ -29,20 +30,8 @@ namespace ResQNet.API.Authorization
             if (string.IsNullOrWhiteSpace(userId))
                 throw new UnauthorizedAccessException("User ID claim is missing.");
 
-            var membership =
-                await _membershipRepository.GetByOrganizationAndUserAsync(organizationId, userId);
-
-            if (membership == null || !membership.IsActive)
-                throw new UnauthorizedAccessException("You are not an active member of this organization.");
-
-            if (coordinatorOnly &&
-                membership.Role != OrganizationRole.Coordinator &&
-                membership.Role != OrganizationRole.Admin)
-            {
-                throw new UnauthorizedAccessException("Only organization coordinators or administrators can perform this action.");
-            }
-
-            return organizationId;
+            return await _organizationAccess.GetAuthorizedOrganizationIdAsync(
+                userId, organizationId, coordinatorOnly);
         }
     }
 }

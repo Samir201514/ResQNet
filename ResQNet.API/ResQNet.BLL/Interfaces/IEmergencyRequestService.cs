@@ -14,7 +14,7 @@ namespace ResQNet.BLL.Interfaces
         Task<List<EmergencyRequestResponseDto>> GetMyRequestsAsync(
             string requesterUserId);
 
-        Task<bool> VerifyAsync(int id, int organizationId);
+        Task<bool> VerifyAsync(int id, string userId, int organizationId);
 
         Task<bool> AssignAsync(
             int id,

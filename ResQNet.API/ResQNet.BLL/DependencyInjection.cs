@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using ResQNet.BLL.Interfaces;
+using ResQNet.BLL.Mapper;
 using ResQNet.BLL.Mapping;
 using ResQNet.BLL.Services;
 using ResQNet.DAL;
@@ -12,9 +13,9 @@ namespace ResQNet.BLL
         {
             services.AddDataAccess(connectionString);
 
-           
             services.AddAutoMapper(cfg =>
             {
+                cfg.AddProfile<UserOrganizationMappingProfile>();
                 cfg.AddProfile<ResourceMappingProfile>();
             });
 
@@ -22,6 +23,7 @@ namespace ResQNet.BLL
             services.AddScoped<IUserService, UserService>();
             services.AddScoped<IOrganizationService, OrganizationService>();
             services.AddScoped<IMembershipService, MembershipService>();
+            services.AddScoped<IOrganizationAccessService, OrganizationAccessService>();
             services.AddScoped<IDisasterService, DisasterService>();
             services.AddScoped<IRequestValidationService, RequestValidationService>();
             services.AddScoped<IEmergencyRequestService, EmergencyRequestService>();
@@ -33,7 +35,3 @@ namespace ResQNet.BLL
         }
     }
 }
-
-
-
- 

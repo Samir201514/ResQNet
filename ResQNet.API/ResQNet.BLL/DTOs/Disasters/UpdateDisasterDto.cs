@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace ResQNet.BLL.DTOs.Disasters
 {
@@ -16,8 +13,10 @@ namespace ResQNet.BLL.DTOs.Disasters
         public string Location { get; set; } = string.Empty;
 
         [Required]
+        [StringLength(2000)]
         public string Description { get; set; } = string.Empty;
 
-        public DateTimeOffset OccurredAtUtc { get; set; }
+        [Required]
+        public DateTimeOffset? OccurredAtUtc { get; set; }
     }
 }

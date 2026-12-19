@@ -13,6 +13,7 @@ namespace ResQNet.BLL.Services
         private readonly IDisasterRepository _disasterRepository;
         private readonly IRequestAssignmentRepository _assignmentRepository;
         private readonly IRequestValidationService _validationService;
+        private readonly IOrganizationAccessService _organizationAccess;
         private readonly IMapper _mapper;
 
         public EmergencyRequestService(
@@ -20,12 +21,14 @@ namespace ResQNet.BLL.Services
             IDisasterRepository disasterRepository,
             IRequestAssignmentRepository assignmentRepository,
             IRequestValidationService validationService,
+            IOrganizationAccessService organizationAccess,
             IMapper mapper)
         {
             _requestRepository = requestRepository;
             _disasterRepository = disasterRepository;
             _assignmentRepository = assignmentRepository;
             _validationService = validationService;
+            _organizationAccess = organizationAccess;
             _mapper = mapper;
         }
 
@@ -42,6 +45,9 @@ namespace ResQNet.BLL.Services
             if (dto.Quantity <= 0)
                 throw new InvalidOperationException("Quantity must be greater than zero.");
 
+            if (string.IsNullOrWhiteSpace(dto.DeliveryAddress))
+                throw new InvalidOperationException("Delivery address is required.");
+
             if (!await _validationService
                 .ResourceBelongsToOrganizationAsync(
                     dto.ResourceItemId, disaster.OrganizationId))
@@ -55,7 +61,7 @@ namespace ResQNet.BLL.Services
                 RequesterUserId = requesterUserId,
                 ResourceItemId = dto.ResourceItemId,
                 Quantity = dto.Quantity,
-                DeliveryAddress = dto.DeliveryAddress,
+                DeliveryAddress = dto.DeliveryAddress.Trim(),
                 Status = RequestStatus.Submitted,
                 CreatedAtUtc = DateTimeOffset.UtcNow
             };
@@ -67,17 +73,25 @@ namespace ResQNet.BLL.Services
         }
 
         public async Task<EmergencyRequestResponseDto?> GetByIdAsync(
-            int id, string userId, int? organizationId)
+            int id,
+            string userId,
+            int? organizationId)
         {
             var request = await _requestRepository.GetByIdAsync(id);
 
             if (request == null)
                 return null;
 
-            if (request.RequesterUserId != userId &&
-                request.DisasterEvent.OrganizationId != organizationId)
+            if (request.RequesterUserId != userId)
             {
-                throw new UnauthorizedAccessException();
+                if (!organizationId.HasValue ||
+                    organizationId.Value != request.DisasterEvent.OrganizationId)
+                {
+                    throw new UnauthorizedAccessException();
+                }
+
+                await _organizationAccess.GetAuthorizedOrganizationIdAsync(
+                    userId, organizationId.Value);
             }
 
             return _mapper.Map<EmergencyRequestResponseDto>(request);
@@ -93,8 +107,12 @@ namespace ResQNet.BLL.Services
         }
 
         public async Task<bool> VerifyAsync(
-            int id, int organizationId)
+            int id,
+            string userId,
+            int organizationId)
         {
+            await _organizationAccess.GetAuthorizedOrganizationIdAsync(userId, organizationId);
+
             var request = await _requestRepository.GetByIdAsync(id);
 
             if (request == null)
@@ -119,6 +137,8 @@ namespace ResQNet.BLL.Services
             string assignedByUserId,
             int organizationId)
         {
+            await _organizationAccess.GetAuthorizedOrganizationIdAsync(assignedByUserId, organizationId, coordinatorOnly: true);
+
             var request = await _requestRepository.GetByIdAsync(id);
 
             if (request == null)
@@ -151,7 +171,7 @@ namespace ResQNet.BLL.Services
 
             request.Status = RequestStatus.Assigned;
 
-            await _requestRepository.SaveChangesAsync();
+            await _assignmentRepository.SaveChangesAsync();
 
             return true;
         }
