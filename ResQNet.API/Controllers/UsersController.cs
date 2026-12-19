@@ -1,16 +1,15 @@
 ﻿using AutoMapper;
-using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using ResQNet.API.Controllers;
 using ResQNet.BLL.DTOs.User;
 using ResQNet.BLL.Interfaces;
-using ResQNet.DAL.Models;
 using System.Security.Claims;
 
 namespace ResQNet.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class UsersController : ControllerBase
     {
         private readonly IUserService _userService;
@@ -38,14 +37,14 @@ namespace ResQNet.API.Controllers
         }
 
         [HttpPut("profile")]
-        public async Task<IActionResult> UpdateMyProfile(UpdateUserDto dto)
+        public async Task<IActionResult> UpdateMyProfile([FromBody] UpdateUserDto dto)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
             var profile = await _userService.UpdateProfileAsync(
                 userId,
                 dto.DisplayName,
-       dto.PhoneNumber);
+                dto.PhoneNumber);
 
             return Ok(new
             {

@@ -18,6 +18,8 @@ namespace ResQNet.DAL.Repositories
         {
             return await _context.Deliveries
                 .Include(d => d.ResourceAllocation)
+                    .ThenInclude(a => a.EmergencyRequest)
+                        .ThenInclude(r => r.DisasterEvent)
                 .FirstOrDefaultAsync(d => d.Id == id);
         }
 

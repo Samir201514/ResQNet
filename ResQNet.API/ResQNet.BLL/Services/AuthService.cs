@@ -16,15 +16,18 @@ namespace ResQNet.BLL.Services
     public class AuthService : IAuthService
     {
         private readonly UserManager<ApplicationUser> _userManager;
+        private readonly SignInManager<ApplicationUser> _signInManager;
         private readonly IUserProfileRepository _profileRepository;
         private readonly JwtSettings _jwtSettings;
 
         public AuthService(
             UserManager<ApplicationUser> userManager,
+            SignInManager<ApplicationUser> signInManager,
             IUserProfileRepository profileRepository,
             IOptions<JwtSettings> jwtOptions)
         {
             _userManager = userManager;
+            _signInManager = signInManager;
             _profileRepository = profileRepository;
             _jwtSettings = jwtOptions.Value;
         }
@@ -35,6 +38,8 @@ namespace ResQNet.BLL.Services
             string password,
             string? phoneNumber)
         {
+            email = email.Trim();
+
             var existingUser = await _userManager.FindByEmailAsync(email);
 
             if (existingUser != null)
@@ -51,8 +56,7 @@ namespace ResQNet.BLL.Services
 
             if (!result.Succeeded)
             {
-                throw new InvalidOperationException(
-                    string.Join(", ", result.Errors.Select(e => e.Description)));
+                throw new InvalidOperationException(string.Join(", ", result.Errors.Select(e => e.Description)));
             }
 
             try
@@ -70,26 +74,35 @@ namespace ResQNet.BLL.Services
             }
             catch
             {
-                await _userManager.DeleteAsync(user);
+                var deleteResult = await _userManager.DeleteAsync(user);
+
+                if (!deleteResult.Succeeded)
+                {
+                    throw new InvalidOperationException("Profile creation failed and account cleanup was unsuccessful.");
+                }
+
                 throw;
             }
 
             return GenerateToken(user);
         }
 
-        public async Task<AuthResult> LoginAsync(
-            string email,
-            string password)
+        public async Task<AuthResult> LoginAsync(string email, string password)
         {
+            email = email.Trim();
+
             var user = await _userManager.FindByEmailAsync(email);
 
-            if (user == null || !await _userManager.CheckPasswordAsync(user, password))
-            {
+            if (user == null)
                 throw new AuthenticationException("Invalid email or password.");
-            }
 
-            if (await _userManager.IsLockedOutAsync(user))
+            var result = await _signInManager.CheckPasswordSignInAsync(user, password, lockoutOnFailure: true);
+
+            if (result.IsLockedOut)
                 throw new UnauthorizedAccessException("Account is temporarily locked.");
+
+            if (!result.Succeeded)
+                throw new AuthenticationException("Invalid email or password.");
 
             return GenerateToken(user);
         }

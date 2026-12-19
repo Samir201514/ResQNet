@@ -19,8 +19,16 @@ namespace ResQNet.API.Middleware
             {
                 await _next(context);
             }
+            catch (OperationCanceledException) when (context.RequestAborted.IsCancellationRequested)
+            {
+                return;
+            }
             catch (Exception ex)
             {
+                if (context.Response.HasStarted)
+                    throw;
+
+                context.Response.Clear();
                 context.Response.ContentType = "application/json";
 
                 var statusCode = ex switch

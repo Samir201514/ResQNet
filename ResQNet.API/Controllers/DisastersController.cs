@@ -3,11 +3,13 @@ using Microsoft.AspNetCore.Mvc;
 using ResQNet.API.Authorization;
 using ResQNet.BLL.DTOs.Disasters;
 using ResQNet.BLL.Interfaces;
+using System.Security.Claims;
 
 namespace ResQNet.API.Controllers
 {
     [ApiController]
     [Route("api/disasters")]
+    [Authorize]
     public class DisastersController : ControllerBase
     {
         private readonly IDisasterService _service;
@@ -26,7 +28,6 @@ namespace ResQNet.API.Controllers
             return Ok(disasters);
         }
 
-        [Authorize]
         [HttpGet("{id:int}")]
         public async Task<IActionResult> GetById(
             int id,
@@ -39,24 +40,26 @@ namespace ResQNet.API.Controllers
 
             if (!disaster.IsPublished)
             {
-                await organizationContext.GetAuthorizedOrganizationIdAsync(disaster.OrganizationId);
+                await organizationContext.GetAuthorizedOrganizationIdAsync(
+                    disaster.OrganizationId);
             }
 
             return Ok(disaster);
         }
 
-        [Authorize]
         [HttpPost]
         public async Task<IActionResult> Create(
             int organizationId,
-            [FromBody] CreateDisasterDto dto,
-            [FromServices] IOrganizationContext organizationContext)
+            [FromBody] CreateDisasterDto dto)
         {
-            await organizationContext.GetAuthorizedOrganizationIdAsync(organizationId);
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (string.IsNullOrWhiteSpace(userId))
+                return Unauthorized();
 
             try
             {
-                var result = await _service.CreateAsync(dto, organizationId);
+                var result = await _service.CreateAsync(dto, userId, organizationId);
 
                 return CreatedAtAction(
                     nameof(GetById),
@@ -67,21 +70,26 @@ namespace ResQNet.API.Controllers
             {
                 return BadRequest("Disaster could not be created.");
             }
+            catch (UnauthorizedAccessException)
+            {
+                return Forbid();
+            }
         }
 
-        [Authorize]
         [HttpPut("{id:int}")]
         public async Task<IActionResult> Update(
             int id,
             int organizationId,
-            [FromBody] UpdateDisasterDto dto,
-            [FromServices] IOrganizationContext organizationContext)
+            [FromBody] UpdateDisasterDto dto)
         {
-            await organizationContext.GetAuthorizedOrganizationIdAsync(organizationId);
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (string.IsNullOrWhiteSpace(userId))
+                return Unauthorized();
 
             try
             {
-                var updated = await _service.UpdateAsync(id, dto, organizationId);
+                var updated = await _service.UpdateAsync(id, dto, userId, organizationId);
 
                 if (!updated)
                     return NotFound();
@@ -98,18 +106,17 @@ namespace ResQNet.API.Controllers
             }
         }
 
-        [Authorize]
         [HttpPost("{id:int}/publish")]
-        public async Task<IActionResult> Publish(
-            int id,
-            int organizationId,
-            [FromServices] IOrganizationContext organizationContext)
+        public async Task<IActionResult> Publish(int id, int organizationId)
         {
-            await organizationContext.GetAuthorizedOrganizationIdAsync(organizationId, coordinatorOnly: true);
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (string.IsNullOrWhiteSpace(userId))
+                return Unauthorized();
 
             try
             {
-                var published = await _service.PublishAsync(id, organizationId);
+                var published = await _service.PublishAsync(id, userId, organizationId);
 
                 if (!published)
                     return NotFound();

@@ -7,7 +7,7 @@ namespace ResQNet.DAL.EF
     public class AppDbContext : IdentityDbContext<ApplicationUser>
     {
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
-        {}
+        { }
 
         public DbSet<UserProfile> UserProfiles { get; set; }
         public DbSet<Organization> Organizations { get; set; }
@@ -106,9 +106,6 @@ namespace ResQNet.DAL.EF
                 .WithMany()
                 .HasForeignKey(a => a.AllocatedByUserId)
                 .OnDelete(DeleteBehavior.Restrict);
-            modelBuilder.Entity<RequestAssignment>()
-                .HasIndex(a => a.EmergencyRequestId)
-                .IsUnique();
 
             modelBuilder.Entity<ResourceItem>()
                 .Property(r => r.Name)
@@ -119,6 +116,10 @@ namespace ResQNet.DAL.EF
                 .Property(r => r.Unit)
                 .HasMaxLength(50)
                 .IsRequired();
+
+            modelBuilder.Entity<ResourceItem>()
+                .Property(r => r.RowVersion)
+                .IsRowVersion();
 
             modelBuilder.Entity<ResourceItem>()
                 .HasIndex(r => new { r.OrganizationId, r.Name });

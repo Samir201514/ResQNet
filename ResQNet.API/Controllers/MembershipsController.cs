@@ -3,11 +3,13 @@ using Microsoft.AspNetCore.Mvc;
 using ResQNet.BLL.DTOs.Membership;
 using ResQNet.BLL.Interfaces;
 using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 
 namespace ResQNet.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class MembershipsController : ControllerBase
     {
         private readonly IMembershipService _membershipService;

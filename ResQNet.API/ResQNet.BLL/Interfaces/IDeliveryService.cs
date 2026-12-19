@@ -4,7 +4,8 @@ namespace ResQNet.BLL.Interfaces
 {
     public interface IDeliveryService
     {
-        Task<DeliveryResponseDto?> GetByIdAsync(int id, int organizationId);
-        Task<DeliveryResponseDto> ConfirmDeliveryAsync(int deliveryId, string? deliveryNote, int organizationId);
+        Task<DeliveryResponseDto?> GetByIdAsync(int id, int organizationId, string userId);
+
+        Task<DeliveryResponseDto> ConfirmDeliveryAsync(int deliveryId, string? deliveryNote, int organizationId, string userId);
     }
 }

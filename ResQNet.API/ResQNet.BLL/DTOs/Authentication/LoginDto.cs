@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Text;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace ResQNet.BLL.DTOs.Authentication
 {
@@ -9,6 +6,7 @@ namespace ResQNet.BLL.DTOs.Authentication
     {
         [Required]
         [EmailAddress]
+        [StringLength(256)]
         public string Email { get; set; } = string.Empty;
 
         [Required]

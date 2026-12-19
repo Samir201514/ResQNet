@@ -10,11 +10,10 @@ namespace ResQNet.DAL
 {
     public static class DependencyInjection
     {
-        public static IServiceCollection AddDataAccess( this IServiceCollection services, string connectionString)
+        public static IServiceCollection AddDataAccess(this IServiceCollection services, string connectionString)
         {
             services.AddDbContext<AppDbContext>(options => options.UseSqlServer(connectionString));
 
-            // Identity configuration
             services.AddIdentityCore<ApplicationUser>(options =>
             {
                 options.User.RequireUniqueEmail = true;
@@ -24,8 +23,13 @@ namespace ResQNet.DAL
                 options.Password.RequireUppercase = true;
                 options.Password.RequireLowercase = true;
                 options.Password.RequireNonAlphanumeric = true;
+
+                options.Lockout.MaxFailedAccessAttempts = 5;
+                options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
+                options.Lockout.AllowedForNewUsers = true;
             })
             .AddEntityFrameworkStores<AppDbContext>()
+            .AddSignInManager()
             .AddDefaultTokenProviders();
 
             // Repository registrations

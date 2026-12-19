@@ -5,8 +5,7 @@ using ResQNet.DAL.Models;
 
 namespace ResQNet.DAL.Repositories
 {
-    public class RequestAssignmentRepository
-        : IRequestAssignmentRepository
+    public class RequestAssignmentRepository : IRequestAssignmentRepository
     {
         private readonly AppDbContext _context;
 

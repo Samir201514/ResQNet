@@ -1,6 +1,5 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using ResQNet.API.Authorization;
 using ResQNet.BLL.DTOs.EmergencyRequests;
 using ResQNet.BLL.Interfaces;
 using System.Security.Claims;
@@ -13,14 +12,10 @@ namespace ResQNet.API.Controllers
     public class EmergencyRequestsController : ControllerBase
     {
         private readonly IEmergencyRequestService _service;
-        private readonly IOrganizationContext _organizationContext;
 
-        public EmergencyRequestsController(
-            IEmergencyRequestService service,
-            IOrganizationContext organizationContext)
+        public EmergencyRequestsController(IEmergencyRequestService service)
         {
             _service = service;
-            _organizationContext = organizationContext;
         }
 
         [HttpPost]
@@ -44,10 +39,14 @@ namespace ResQNet.API.Controllers
             {
                 return BadRequest("Invalid emergency request.");
             }
+            catch (UnauthorizedAccessException)
+            {
+                return Forbid();
+            }
         }
 
         [HttpGet("{id:int}")]
-        public async Task<IActionResult> GetById(int id, [FromQuery] int organizationId)
+        public async Task<IActionResult> GetById(int id, [FromQuery] int? organizationId)
         {
             var requesterId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
@@ -56,11 +55,7 @@ namespace ResQNet.API.Controllers
 
             try
             {
-                var authorizedOrganizationId = await _organizationContext
-                    .GetAuthorizedOrganizationIdAsync(organizationId);
-
-                var result = await _service.GetByIdAsync(
-                    id, requesterId, authorizedOrganizationId);
+                var result = await _service.GetByIdAsync(id, requesterId, organizationId);
 
                 if (result == null)
                     return NotFound();
@@ -82,8 +77,7 @@ namespace ResQNet.API.Controllers
             if (string.IsNullOrWhiteSpace(requesterId))
                 return Unauthorized();
 
-            var result = await _service
-                .GetMyRequestsAsync(requesterId);
+            var result = await _service.GetMyRequestsAsync(requesterId);
 
             return Ok(result);
         }
@@ -93,13 +87,15 @@ namespace ResQNet.API.Controllers
             int id,
             [FromQuery] int organizationId)
         {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (string.IsNullOrWhiteSpace(userId))
+                return Unauthorized();
+
             try
             {
-                var authorizedOrganizationId = await _organizationContext
-                    .GetAuthorizedOrganizationIdAsync(organizationId, coordinatorOnly: true);
-
                 var verified = await _service.VerifyAsync(
-                    id, authorizedOrganizationId);
+                    id, userId, organizationId);
 
                 if (!verified)
                     return NotFound();
@@ -130,16 +126,11 @@ namespace ResQNet.API.Controllers
 
             try
             {
-                var authorizedOrganizationId = await _organizationContext
-                    .GetAuthorizedOrganizationIdAsync(
-                        organizationId,
-                        coordinatorOnly: true);
-
                 var assigned = await _service.AssignAsync(
                     id,
                     dto,
                     assignedById,
-                    authorizedOrganizationId);
+                    organizationId);
 
                 if (!assigned)
                     return NotFound();

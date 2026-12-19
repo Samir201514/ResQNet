@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace ResQNet.BLL.DTOs.EmergencyRequests
 {
@@ -18,6 +15,7 @@ namespace ResQNet.BLL.DTOs.EmergencyRequests
 
         [Required]
         [StringLength(500)]
+        [RegularExpression(@".*\S.*", ErrorMessage = "Delivery address cannot contain only whitespace.")]
         public string DeliveryAddress { get; set; } = string.Empty;
     }
 }
