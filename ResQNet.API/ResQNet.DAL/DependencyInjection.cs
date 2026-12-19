@@ -3,9 +3,6 @@ using Microsoft.EntityFrameworkCore;
 using ResQNet.DAL.EF;
 using ResQNet.DAL.Repositories;
 using ResQNet.DAL.Repositories.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace ResQNet.DAL
 {
@@ -14,7 +11,14 @@ namespace ResQNet.DAL
         public static IServiceCollection AddDataAccess(this IServiceCollection services, string connectionString)
         {
             services.AddDbContext<AppDbContext>(o => o.UseSqlServer(connectionString));
+
             services.AddScoped<IUserRepository, UserRepository>();
+
+            // Member 3 repositories
+            services.AddScoped<IResourceItemRepository, ResourceItemRepository>();
+            services.AddScoped<IResourceAllocationRepository, ResourceAllocationRepository>();
+            services.AddScoped<IDeliveryRepository, DeliveryRepository>();
+
             return services;
         }
     }
