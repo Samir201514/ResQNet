@@ -1,0 +1,15 @@
+﻿using ResQNet.DAL.Models;
+
+namespace ResQNet.DAL.Interfaces
+{
+    public interface IEmergencyRequestRepository
+    {
+        Task<EmergencyRequest?> GetByIdAsync(int id);
+
+        Task<List<EmergencyRequest>> GetByRequesterAsync(string userId);
+
+        Task AddAsync(EmergencyRequest request);
+
+        Task SaveChangesAsync();
+    }
+}

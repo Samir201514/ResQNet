@@ -1,28 +1,39 @@
-﻿using ResQNet.BLL.Services.Interfaces;
+﻿using ResQNet.BLL.Interfaces;
+using ResQNet.DAL.Interfaces;
 using ResQNet.DAL.Models;
-using ResQNet.DAL.Repositories.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace ResQNet.BLL.Services
 {
     public class UserService : IUserService
     {
-        private readonly IUserRepository _repo;
-        public UserService(IUserRepository repo)
+        private readonly IUserProfileRepository _profileRepository;
+
+        public UserService(IUserProfileRepository profileRepository)
         {
-            _repo = repo;
-        }
-        public async Task<IEnumerable<User>> GetUsers()
-        {
-            return await _repo.GetUsers();
+            _profileRepository = profileRepository;
         }
 
-        public async Task CreateUser(User user)
+        public async Task<UserProfile> GetProfileAsync(string userId)
         {
-            await _repo.CreateUser(user);
-        }
+            var profile = await _profileRepository.GetByUserIdAsync(userId);
 
+            if (profile == null)
+                throw new KeyNotFoundException("User profile not found.");
+
+            return profile;
+        }
+        public async Task<UserProfile> UpdateProfileAsync(
+            string userId,
+            string displayName,
+            string? phoneNumber)
+        {
+            var profile = await GetProfileAsync(userId);
+
+            profile.DisplayName = displayName;
+            profile.PhoneNumber = phoneNumber;
+            profile.UpdatedAtUtc = DateTimeOffset.UtcNow;
+
+            return await _profileRepository.UpdateAsync(profile);
+        }
     }
 }
